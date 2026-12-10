@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌟 La classe des petits champions 🌟</title>
+<style>
+  :root{ font-family:"Comic Sans MS","Segoe UI Rounded","Arial Rounded MT Rounded",system-ui,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:linear-gradient(160deg,#ff9a3d 0%,#ffb347 40%,#ffd166 100%);
+    min-height:100vh;padding:24px 16px 60px;color:#3d2300;
+  }
+  header{text-align:center;margin-bottom:30px;}
+  h1{
+    font-size:clamp(1.6rem,5vw,3rem);color:#fff;
+    text-shadow:0 3px 0 #e2670f,0 6px 14px rgba(0,0,0,.25);
+    letter-spacing:1px;
+  }
+  header p{color:#5c3a00;font-size:1.1rem;margin-top:8px;font-weight:bold;}
+  .school{
+    display:flex;justify-content:center;gap:4px;font-size:2rem;margin-bottom:10px;
+  }
+  nav.categories{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    margin:0 auto 28px;max-width:900px;
+  }
+  nav.categories a{
+    background:#fff;border:3px solid #e2670f;border-radius:999px;
+    padding:8px 18px;font-weight:bold;color:#e2670f;text-decoration:none;
+    box-shadow:0 4px 0 #e2670f;transition:transform .15s;
+  }
+  nav.categories a:hover{transform:translateY(-3px);}
+  section{
+    max-width:1000px;margin:0 auto 40px;scroll-margin-top:20px;
+    border-radius:24px;padding:22px 18px;
+    border:3px solid rgba(0,0,0,.12);
+  }
+  h2{
+    display:inline-block;background:#fff;color:#e2670f;border-radius:16px;
+    padding:8px 20px;font-size:1.4rem;margin-bottom:18px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(-1.5deg);
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+  h3{
+    display:inline-block;background:#fff;border-radius:999px;
+    padding:6px 16px;font-size:1.1rem;margin:6px 0 14px;
+    box-shadow:0 3px 8px rgba(0,0,0,.12);
+  }
+  h3 + .grid{margin-bottom:22px;}
+  a.card{
+    background:#fff;border-radius:20px;padding:20px 16px;text-align:center;
+    text-decoration:none;color:#3d2300;display:flex;flex-direction:column;
+    align-items:center;gap:10px;box-shadow:0 6px 0 rgba(0,0,0,.18);
+    border-bottom:5px solid #e2670f;transition:transform .18s,box-shadow .18s;
+  }
+  a.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 12px 0 rgba(0,0,0,.18);}
+  a.card .emoji{font-size:2.6rem;line-height:1;}
+  a.card .title{font-weight:bold;font-size:1.05rem;}
+  a.card .tag{
+    background:#ffe0b3;color:#b34d00;border-radius:999px;
+    font-size:.75rem;padding:3px 10px;font-weight:bold;
+  }
+  /* Fonds colorés par section */
+  #vocabulaire {background:#ffdcdc;border-color:#d66;}
+  #vocabulaire h2, #vocabulaire a.card{border-color:#c0392b;color:#7a1f14;}
+  #vocabulaire h3{color:#7a1f14;}
+  #vocabulaire a.card .tag{background:#f5c6c6;color:#8e2a1d;}
+  #orthographe {background:#ffe8cc;border-color:#e8a04c;}
+  #orthographe h2, #orthographe a.card{border-color:#e2670f;}
+  #orthographe h3{color:#9a4d0c;}
+  #conjugaison {background:#fff9c9;border-color:#e3c94f;}
+  #conjugaison h2, #conjugaison a.card{border-color:#b8901f;color:#6e5407;}
+  #conjugaison h3{color:#6e5407;}
+  #conjugaison a.card .tag{background:#f6eab0;color:#7d610b;}
+  #grammaire   {background:#dcf5e3;border-color:#6fbf85;}
+  #grammaire h2, #grammaire a.card{border-color:#1e8a4c;color:#135a32;}
+  #grammaire a.card .tag{background:#c2ecd0;color:#166b3c;}
+  #lecture     {background:#dceafc;border-color:#6f9fe0;}
+  #lecture h2, #lecture a.card{border-color:#1d5fbf;color:#123c7a;}
+  #lecture a.card .tag{background:#c2d9f5;color:#1a4a8e;}
+  #numeration  {background:#ece0fc;border-color:#a583e0;}
+  #numeration h2, #numeration a.card{border-color:#6d28d9;color:#451a91;}
+  #numeration a.card .tag{background:#dcc8f7;color:#4c1d95;}
+  #calculs     {background:#fcdff0;border-color:#e083bd;}
+  #calculs h2, #calculs a.card{border-color:#be185d;color:#83144a;}
+  #calculs a.card .tag{background:#f7c6e0;color:#8e1d52;}
+  footer{text-align:center;color:#5c3a00;font-weight:bold;margin-top:40px;font-size:.95rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school">🏫🎒✏️📚🍎</div>
+  <h1>La classe des petits champions</h1>
+  <p>Choisis ton jeu, amuse-toi bien et deviens un champion ! 💪</p>
+</header>
+
+<nav class="categories">
+  <a href="#vocabulaire">💬 Vocabulaire</a>
+  <a href="#orthographe">✏️ Orthographe</a>
+  <a href="#conjugaison">⏰ Conjugaison</a>
+  <a href="#grammaire">🔎 Grammaire</a>
+  <a href="#lecture">📖 Lecture</a>
+  <a href="#numeration">🔢 Numération</a>
+  <a href="#calculs">➕ Calculs</a>
+</nav>
+
+<section id="vocabulaire">
+  <h2>💬 Vocabulaire</h2>
+  <h3>🐟 Divers</h3>
+  <div class="grid">
+    <a class="card" href="07 quiz-ou-est-le-poisson.html"><span class="emoji">🐟</span><span class="title">Quiz où est le poisson</span><span class="tag">Espace</span></a>
+  </div>
+  <h3>🏊 À la piscine</h3>
+  <div class="grid">
+    <a class="card" href="35 diapo-a-la-PISCINE.html"><span class="emoji">📺</span><span class="title">À la piscine (diapo)</span><span class="tag">Découverte</span></a>
+    <a class="card" href="36 memory-a-la-piscine.html"><span class="emoji">🃏</span><span class="title">À la piscine (memory)</span><span class="tag">Mémoire</span></a>
+    <a class="card" href="37 pendu-a-la-piscine.html"><span class="emoji">✏️</span><span class="title">À la piscine (pendu)</span><span class="tag">Mots</span></a>
+    <a class="card" href="38 ortho-a-la-piscine.html"><span class="emoji">🔤</span><span class="title">À la piscine (ortho)</span><span class="tag">Orthographe</span></a>
+    <a class="card" href="39 quiz-a-la-piscine.html"><span class="emoji">❓</span><span class="title">À la piscine (quiz)</span><span class="tag">Quiz</span></a>
+  </div>
+  <h3>🎒 Le matériel scolaire</h3>
+  <div class="grid">
+    <a class="card" href="040 audio LE MATERIEL SCOLAIRE.html"><span class="emoji">🔊</span><span class="title">Le matériel scolaire (audio)</span><span class="tag">Audio</span></a>
+    <a class="card" href="041 diapo Le_materiel_scolaire.html"><span class="emoji">📺</span><span class="title">Le matériel scolaire (diapo)</span><span class="tag">Découverte</span></a>
+    <a class="card" href="042 memory Le_materiel_scolaire.html"><span class="emoji">🃏</span><span class="title">Le matériel scolaire (memory)</span><span class="tag">Mémoire</span></a>
+    <a class="card" href="043 pendu Le_materiel_scolaire.html"><span class="emoji">✏️</span><span class="title">Le matériel scolaire (pendu)</span><span class="tag">Mots</span></a>
+    <a class="card" href="044 ortho Le_materiel_scolaire.html"><span class="emoji">🔤</span><span class="title">Le matériel scolaire (ortho)</span><span class="tag">Orthographe</span></a>
+    <a class="card" href="045 quiz-le-materiel-scolaire.html"><span class="emoji">❓</span><span class="title">Le matériel scolaire (quiz)</span><span class="tag">Quiz</span></a>
+  </div>
+  <h3>🎨 Les couleurs</h3>
+  <div class="grid">
+    <a class="card" href="046 audio LES COULEURS.html"><span class="emoji">🎨</span><span class="title">Les couleurs (audio)</span><span class="tag">Audio</span></a>
+    <a class="card" href="047 diapo-les-couleurs.html"><span class="emoji">🌈</span><span class="title">Les couleurs (diapo)</span><span class="tag">Découverte</span></a>
+    <a class="card" href="048 memory couleurs.html"><span class="emoji">🃏</span><span class="title">Les couleurs (memory)</span><span class="tag">Mémoire</span></a>
+    <a class="card" href="049 pendu les-couleurs.html"><span class="emoji">✏️</span><span class="title">Les couleurs (pendu)</span><span class="tag">Mots</span></a>
+    <a class="card" href="050 ortho les-couleurs.html"><span class="emoji">🔤</span><span class="title">Les couleurs (ortho)</span><span class="tag">Orthographe</span></a>
+    <a class="card" href="051 quiz-couleurs.html"><span class="emoji">❓</span><span class="title">Les couleurs (quiz)</span><span class="tag">Quiz</span></a>
+  </div>
+  <h3>🔷 Les formes</h3>
+  <div class="grid">
+    <a class="card" href="052 audio LES FORMES.html"><span class="emoji">🔷</span><span class="title">Les formes (audio)</span><span class="tag">Audio</span></a>
+    <a class="card" href="053 quiz-formes.html"><span class="emoji">❓</span><span class="title">Quiz des formes</span><span class="tag">Quiz</span></a>
+    <a class="card" href="054 ortho les formes.html"><span class="emoji">🔤</span><span class="title">Les formes (ortho)</span><span class="tag">Orthographe</span></a>
+  </div>
+  <h3>🍁 L'automne</h3>
+  <div class="grid">
+    <a class="card" href="055 vocabulaire automne diapo.html"><span class="emoji">🍁</span><span class="title">Vocabulaire de l'automne</span><span class="tag">Saisons</span></a>
+  </div>
+  <h3>👕 Les vêtements</h3>
+  <div class="grid">
+    <a class="card" href="060 vocabulaire les vetements diapo.html"><span class="emoji">👕</span><span class="title">Les vêtements</span><span class="tag">Mots</span></a>
+  </div>
+  <h3>🎄 Noël</h3>
+  <div class="grid">
+    <a class="card" href="065 Noel audio.html"><span class="emoji">🔊</span><span class="title">Noël (audio)</span><span class="tag">Audio</span></a>
+    <a class="card" href="066 Noel memory.html"><span class="emoji">🃏</span><span class="title">Memory de Noël</span><span class="tag">Mémoire</span></a>
+    <a class="card" href="067 Noel diapo.html"><span class="emoji">📺</span><span class="title">Diaporama de Noël</span><span class="tag">Découverte</span></a>
+    <a class="card" href="068 Noel pendu.html"><span class="emoji">🎅</span><span class="title">Le jeu du pendu de Noël</span><span class="tag">Mots</span></a>
+    <a class="card" href="069 Noel orthographe.html"><span class="emoji">🌟</span><span class="title">Jeu d'orthographe de Noël</span><span class="tag">Orthographe</span></a>
+  </div>
+</section>
+
+<section id="orthographe">
+  <h2>✏️ Orthographe</h2>
+  <h3>🔊 Les sons</h3>
+  <div class="grid">
+    <a class="card" href="205 orthographe oi.html"><span class="emoji">🐛</span><span class="title">Le son OI</span><span class="tag">Sons</span></a>
+    <a class="card" href="206 orthographe au.html"><span class="emoji">🦘</span><span class="title">Le son AU</span><span class="tag">Sons</span></a>
+    <a class="card" href="207 orthographe ai ei et.html"><span class="emoji">🌈</span><span class="title">AI / EI / ET</span><span class="tag">Sons</span></a>
+    <a class="card" href="208 orthographe test 2.html"><span class="emoji">📝</span><span class="title">Test d'orthographe 2</span><span class="tag">Test</span></a>
+    <a class="card" href="209 orthographe er ez.html"><span class="emoji">🎪</span><span class="title">ER / EZ</span><span class="tag">Sons</span></a>
+    <a class="card" href="210 orthographe k ch qu.html"><span class="emoji">🐝</span><span class="title">K / CH / QU</span><span class="tag">Sons</span></a>
+    <a class="card" href="211 orthographe_test.html"><span class="emoji">📝</span><span class="title">Test d'orthographe</span><span class="tag">Test</span></a>
+    <a class="card" href="212 orthographe eu oeu.html"><span class="emoji">🥚</span><span class="title">EU / OEU</span><span class="tag">Sons</span></a>
+    <a class="card" href="213 orthographe g gu.html"><span class="emoji">🎁</span><span class="title">G / GU</span><span class="tag">Sons</span></a>
+    <a class="card" href="214 orthographe g gu ge.html"><span class="emoji">🦒</span><span class="title">G / GU / GE</span><span class="tag">Sons</span></a>
+    <a class="card" href="215 orthographe ain ein in aim.html"><span class="emoji">🔔</span><span class="title">AIN / EIN / IN / AIM</span><span class="tag">Sons</span></a>
+    <a class="card" href="216 orthographe eau.html"><span class="emoji">💧</span><span class="title">Le son EAU</span><span class="tag">Sons</span></a>
+    <a class="card" href="217 orthographe oin.html"><span class="emoji">🪙</span><span class="title">Le son OIN</span><span class="tag">Sons</span></a>
+    <a class="card" href="218 orthographe s=z.html"><span class="emoji">🐍</span><span class="title">S comme Z</span><span class="tag">Sons</span></a>
+    <a class="card" href="219 orthographe ph.html"><span class="emoji">📞</span><span class="title">Le son PH</span><span class="tag">Sons</span></a>
+    <a class="card" href="220 orthographe ci ce ç.html"><span class="emoji">🍋</span><span class="title">CI / CE / Ç</span><span class="tag">Sons</span></a>
+    <a class="card" href="221 orthographe e=è.html"><span class="emoji">🐱</span><span class="title">E comme È</span><span class="tag">Sons</span></a>
+    <a class="card" href="222 orthographe gn.html"><span class="emoji">🌿</span><span class="title">Le son GN</span><span class="tag">Sons</span></a>
+    <a class="card" href="223 orthographe ill y.html"><span class="emoji">🦋</span><span class="title">ILL / Y</span><span class="tag">Sons</span></a>
+    <a class="card" href="224 orthographe ail eil.html"><span class="emoji">🐝</span><span class="title">AIL / EIL</span><span class="tag">Sons</span></a>
+    <a class="card" href="225 orthographe euil ouil.html"><span class="emoji">🐌</span><span class="title">EUIL / OUIL</span><span class="tag">Sons</span></a>
+  </div>
+  <h3>➕ Les pluriels</h3>
+  <div class="grid">
+    <a class="card" href="230 les pluriels reguliers.html"><span class="emoji">➕</span><span class="title">Les pluriels réguliers</span><span class="tag">Pluriels</span></a>
+    <a class="card" href="231 le pluriel des mots en eu au eau.html"><span class="emoji">💧</span><span class="title">Pluriel des mots en EU / AU / EAU</span><span class="tag">Pluriels</span></a>
+    <a class="card" href="232 le pluriel des noms en ou.html"><span class="emoji">🦘</span><span class="title">Pluriel des noms en OU</span><span class="tag">Pluriels</span></a>
+    <a class="card" href="233 le pluriel des mots en al.html"><span class="emoji">🍽️</span><span class="title">Pluriel des mots en AL</span><span class="tag">Pluriels</span></a>
+    <a class="card" href="234 le pluriel des noms en ail.html"><span class="emoji">🐝</span><span class="title">Pluriel des noms en AIL</span><span class="tag">Pluriels</span></a>
+  </div>
+</section>
+
+<section id="conjugaison">
+  <h2>⏰ Conjugaison</h2>
+  <h3>⏳ Passé, présent, futur &amp; groupes de verbes</h3>
+  <div class="grid">
+    <a class="card" href="301 quiz_passe_present_futur.html"><span class="emoji">⏳</span><span class="title">Quiz passé / présent / futur</span><span class="tag">Quiz</span></a>
+    <a class="card" href="302 quiz_passe_present_futur 2.html"><span class="emoji">⌛</span><span class="title">Quiz passé / présent / futur 2</span><span class="tag">Quiz</span></a>
+    <a class="card" href="305 quiz-groupes-de-verbes.html"><span class="emoji">🧩</span><span class="title">Quiz des groupes de verbes</span><span class="tag">Quiz</span></a>
+    <a class="card" href="340 quiz_passe_present_futur 3.html"><span class="emoji">⏱️</span><span class="title">Quiz passé / présent / futur 3</span><span class="tag">Quiz</span></a>
+  </div>
+  <h3>🕐 Le présent</h3>
+  <div class="grid">
+    <a class="card" href="306 defi-verbes-1er-groupe yer ger .html"><span class="emoji">💪</span><span class="title">Défi verbes 1er groupe (yer, ger)</span><span class="tag">Défi</span></a>
+    <a class="card" href="307 present_indicatif.html"><span class="emoji">🕐</span><span class="title">Le présent de l'indicatif</span><span class="tag">Verbes</span></a>
+    <a class="card" href="308 present_indicatif 2.html"><span class="emoji">🕑</span><span class="title">Présent de l'indicatif 2</span><span class="tag">Verbes</span></a>
+    <a class="card" href="309 defi-des-verbes-present.html"><span class="emoji">🏅</span><span class="title">Défi des verbes au présent</span><span class="tag">Défi</span></a>
+  </div>
+  <h3>🔮 Le futur</h3>
+  <div class="grid">
+    <a class="card" href="310 Trouver le futur.html"><span class="emoji">🔮</span><span class="title">Trouver le futur</span><span class="tag">Verbes</span></a>
+    <a class="card" href="311 quiz sur le futur groupe 1 et 2.html"><span class="emoji">🎯</span><span class="title">Quiz du futur — groupes 1 et 2</span><span class="tag">Quiz</span></a>
+    <a class="card" href="312 quiz sur le futur groupe 3.html"><span class="emoji">🎯</span><span class="title">Quiz du futur — groupe 3</span><span class="tag">Quiz</span></a>
+    <a class="card" href="313 quiz-futur-ultime.html"><span class="emoji">⚡</span><span class="title">Quiz futur ultime</span><span class="tag">Défi</span></a>
+  </div>
+</section>
+
+<section id="grammaire">
+  <h2>🔎 Grammaire</h2>
+  <div class="grid">
+    <a class="card" href="410 quiz-du-verbe.html"><span class="emoji">✅</span><span class="title">Quiz du verbe</span><span class="tag">Quiz</span></a>
+    <a class="card" href="415 quiz_un_ou_une.html"><span class="emoji">❓</span><span class="title">Quiz UN ou UNE</span><span class="tag">Quiz</span></a>
+    <a class="card" href="419 construis-une-phrase.html"><span class="emoji">🏗️</span><span class="title">Construis une phrase</span><span class="tag">Phrases</span></a>
+    <a class="card" href="430 quiz-masculin-feminin.html"><span class="emoji">🚻</span><span class="title">Quiz masculin / féminin</span><span class="tag">Quiz</span></a>
+    <a class="card" href="440 complements-circonstanciels.html"><span class="emoji">🧩</span><span class="title">Les compléments circonstanciels</span><span class="tag">Phrases</span></a>
+  </div>
+</section>
+
+<section id="lecture">
+  <h2>📖 Lecture</h2>
+  <div class="grid">
+    <a class="card" href="501 lecture-flash-syllabes-mots.html"><span class="emoji">⚡</span><span class="title">Lecture flash — syllabes et mots</span><span class="tag">Rapidité</span></a>
+    <a class="card" href="505 confusion-b-d.html"><span class="emoji">🅱️</span><span class="title">Confusion b / d</span><span class="tag">Lettres</span></a>
+    <a class="card" href="510 defi_lecture_comprendre.html"><span class="emoji">🔥</span><span class="title">Défi lecture — comprendre</span><span class="tag">Défi</span></a>
+    <a class="card" href="520 lecture_comprehension 50_textes.html"><span class="emoji">📚</span><span class="title">Compréhension — 50 textes</span><span class="tag">Textes</span></a>
+    <a class="card" href="525 lecture_comprehension 50_textes2.html"><span class="emoji">📚</span><span class="title">Compréhension — 50 textes 2</span><span class="tag">Textes</span></a>
+    <a class="card" href="530  lecture_comprehension.html"><span class="emoji">🧠</span><span class="title">Lecture et compréhension</span><span class="tag">Textes</span></a>
+    <a class="card" href="540 lecture_comprehension_50_textes4.html"><span class="emoji">📖</span><span class="title">Compréhension — 50 textes 4</span><span class="tag">Textes</span></a>
+    <a class="card" href="541 Lis et comprends.html"><span class="emoji">🔍</span><span class="title">Lis et comprends</span><span class="tag">Textes</span></a>
+  </div>
+</section>
+
+<section id="numeration">
+  <h2>🔢 Numération</h2>
+  <div class="grid">
+    <a class="card" href="601 droite_graduee 0 a 10.html"><span class="emoji">📏</span><span class="title">Droite graduée de 0 à 10</span><span class="tag">Nombres</span></a>
+    <a class="card" href="602 Trouve le nombre dit 0 a 20.html"><span class="emoji">👂</span><span class="title">Trouve le nombre dit (0 à 20)</span><span class="tag">Nombres</span></a>
+    <a class="card" href="603 compare_les_nombres.html"><span class="emoji">⚖️</span><span class="title">Compare les nombres</span><span class="tag">Nombres</span></a>
+    <a class="card" href="604 dizaines-et-unites.html"><span class="emoji">🧱</span><span class="title">Dizaines et unités</span><span class="tag">Nombres</span></a>
+    <a class="card" href="605 centaines-dizaines-unites.html"><span class="emoji">🏰</span><span class="title">Centaines, dizaines, unités</span><span class="tag">Nombres</span></a>
+    <a class="card" href="606 repérage-de-rang.html"><span class="emoji">🏁</span><span class="title">Repérage de rang</span><span class="tag">Espace</span></a>
+    <a class="card" href="607 ecoute-trouve-le-nombre 60 a 100.html"><span class="emoji">👂</span><span class="title">Écoute et trouve le nombre (60 à 100)</span><span class="tag">Nombres</span></a>
+    <a class="card" href="608 ecris les nombres dictees 999.html"><span class="emoji">✍️</span><span class="title">Écris les nombres dictés jusqu'à 999</span><span class="tag">Dictée</span></a>
+    <a class="card" href="609 dictee-de-nombres 9999.html"><span class="emoji">✍️</span><span class="title">Dictée de nombres jusqu'à 9 999</span><span class="tag">Dictée</span></a>
+    <a class="card" href="610 dictee-de-nombres 999 999.html"><span class="emoji">✍️</span><span class="title">Dictée de nombres jusqu'à 999 999</span><span class="tag">Dictée</span></a>
+    <a class="card" href="611 dictee-de-nombres 999 999 difficiles.html"><span class="emoji">🔥</span><span class="title">Dictée 999 999 — difficiles</span><span class="tag">Défi</span></a>
+    <a class="card" href="612 dictee-de-nombres 999 999 tres difficiles.html"><span class="emoji">🌋</span><span class="title">Dictée 999 999 — très difficiles</span><span class="tag">Ultra défi</span></a>
+    <a class="card" href="613 lecture-de-grands nombres-jeu.html"><span class="emoji">👀</span><span class="title">Lecture de grands nombres (jeu)</span><span class="tag">Jeu</span></a>
+  </div>
+</section>
+
+<section id="calculs">
+  <h2>➕ Calculs</h2>
+  <div class="grid">
+    <a class="card" href="700 calcul-+1-et-1.html"><span class="emoji">✏️</span><span class="title">Calculs +1 et −1</span><span class="tag">Calcul</span></a>
+    <a class="card" href="701 calculs-+2-et-2.html"><span class="emoji">🖍️</span><span class="title">Calculs +2 et −2</span><span class="tag">Calcul</span></a>
+    <a class="card" href="702 plus 1 2 moins 1 2 0a50.html"><span class="emoji">➕➖</span><span class="title">Plus 1-2 / Moins 1-2 (0 à 50)</span><span class="tag">Calcul</span></a>
+    <a class="card" href="703 jeu_doubles_rigolos 0 a 5.html"><span class="emoji">😄</span><span class="title">Les doubles rigolos (0 à 5)</span><span class="tag">Calcul</span></a>
+    <a class="card" href="704 jeu_moities.html"><span class="emoji">🍕</span><span class="title">Les moitiés</span><span class="tag">Calcul</span></a>
+    <a class="card" href="705 complements_a_10.html"><span class="emoji">🔟</span><span class="title">Les compléments à 10</span><span class="tag">Calcul</span></a>
+  </div>
+</section>
+
+<footer>✨ Bravo d'avoir joué aujourd'hui ! Reviens quand tu veux ! ✨</footer>
+
+<div id="reparer" style="max-width:1000px;margin:30px auto 0;text-align:center;">
+  <button id="btnDossier" onclick="document.getElementById('choixDossier').click()"
+    style="background:#fff;color:#e2670f;border:4px solid #e2670f;border-radius:999px;padding:12px 26px;font-size:1rem;font-weight:bold;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #e2670f;">
+    🛠️ Un lien ne marche pas ? Réparer avec mon dossier
+  </button>
+  <input type="file" id="choixDossier" webkitdirectory multiple hidden />
+  <p id="msgReparation" style="margin-top:14px;font-weight:bold;color:#5c3a00;"></p>
+</div>
+
+<script>
+// Normalise un nom de fichier : minuscules, sans accents, sans espaces ni ponctuation
+function norm(s){
+  return s.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]/g,"");
+}
+// Nouveaux noms de fichiers (classement par notion, 0xx à 7xx)
+const attendus = [
+  "07 quiz-ou-est-le-poisson.html",
+  "35 diapo-a-la-PISCINE.html",
+  "36 memory-a-la-piscine.html",
+  "37 pendu-a-la-piscine.html",
+  "38 ortho-a-la-piscine.html",
+  "39 quiz-a-la-piscine.html",
+  "040 audio LE MATERIEL SCOLAIRE.html",
+  "041 diapo Le_materiel_scolaire.html",
+  "042 memory Le_materiel_scolaire.html",
+  "043 pendu Le_materiel_scolaire.html",
+  "044 ortho Le_materiel_scolaire.html",
+  "045 quiz-le-materiel-scolaire.html",
+  "046 audio LES COULEURS.html",
+  "047 diapo-les-couleurs.html",
+  "048 memory couleurs.html",
+  "049 pendu les-couleurs.html",
+  "050 ortho les-couleurs.html",
+  "051 quiz-couleurs.html",
+  "052 audio LES FORMES.html",
+  "053 quiz-formes.html",
+  "054 ortho les formes.html",
+  "055 vocabulaire automne diapo.html",
+  "060 vocabulaire les vetements diapo.html",
+  "065 Noel audio.html",
+  "066 Noel memory.html",
+  "067 Noel diapo.html",
+  "068 Noel pendu.html",
+  "069 Noel orthographe.html",
+  "205 orthographe oi.html",
+  "206 orthographe au.html",
+  "207 orthographe ai ei et.html",
+  "208 orthographe test 2.html",
+  "209 orthographe er ez.html",
+  "210 orthographe k ch qu.html",
+  "211 orthographe_test.html",
+  "212 orthographe eu oeu.html",
+  "213 orthographe g gu.html",
+  "214 orthographe g gu ge.html",
+  "215 orthographe ain ein in aim.html",
+  "216 orthographe eau.html",
+  "217 orthographe oin.html",
+  "218 orthographe s=z.html",
+  "219 orthographe ph.html",
+  "220 orthographe ci ce ç.html",
+  "221 orthographe e=è.html",
+  "222 orthographe gn.html",
+  "223 orthographe ill y.html",
+  "224 orthographe ail eil.html",
+  "225 orthographe euil ouil.html",
+  "230 les pluriels reguliers.html",
+  "231 le pluriel des mots en eu au eau.html",
+  "232 le pluriel des noms en ou.html",
+  "233 le pluriel des mots en al.html",
+  "234 le pluriel des noms en ail.html",
+  "301 quiz_passe_present_futur.html",
+  "302 quiz_passe_present_futur 2.html",
+  "305 quiz-groupes-de-verbes.html",
+  "306 defi-verbes-1er-groupe yer ger .html",
+  "307 present_indicatif.html",
+  "308 present_indicatif 2.html",
+  "309 defi-des-verbes-present.html",
+  "310 Trouver le futur.html",
+  "311 quiz sur le futur groupe 1 et 2.html",
+  "312 quiz sur le futur groupe 3.html",
+  "313 quiz-futur-ultime.html",
+  "340 quiz_passe_present_futur 3.html",
+  "410 quiz-du-verbe.html",
+  "415 quiz_un_ou_une.html",
+  "419 construis-une-phrase.html",
+  "430 quiz-masculin-feminin.html",
+  "440 complements-circonstanciels.html",
+  "501 lecture-flash-syllabes-mots.html",
+  "505 confusion-b-d.html",
+  "510 defi_lecture_comprendre.html",
+  "520 lecture_comprehension 50_textes.html",
+  "525 lecture_comprehension 50_textes2.html",
+  "530 lecture_comprehension.html",
+  "530 lecture_comprehension .html",
+  "530  lecture_comprehension.html",
+  "540 lecture_comprehension_50_textes4.html",
+  "541 Lis et comprends.html",
+  "601 droite_graduee 0 a 10.html",
+  "602 Trouve le nombre dit 0 a 20.html",
+  "603 compare_les_nombres.html",
+  "604 dizaines-et-unites.html",
+  "605 centaines-dizaines-unites.html",
+  "606 repérage-de-rang.html",
+  "607 ecoute-trouve-le-nombre 60 a 100.html",
+  "608 ecris les nombres dictees 999.html",
+  "609 dictee-de-nombres 9999.html",
+  "610 dictee-de-nombres 999 999.html",
+  "611 dictee-de-nombres 999 999 difficiles.html",
+  "612 dictee-de-nombres 999 999 tres difficiles.html",
+  "613 lecture-de-grands nombres-jeu.html",
+  "700 calcul-+1-et-1.html",
+  "701 calculs-+2-et-2.html",
+  "702 plus 1 2 moins 1 2 0a50.html",
+  "703 jeu_doubles_rigolos 0 a 5.html",
+  "704 jeu_moities.html",
+  "705 complements_a_10.html"
+];
+const normes = new Map(attendus.map(f=>[norm(f), f]));
+
+document.getElementById("choixDossier").addEventListener("change", function(e){
+  const fichiers = [...e.target.files].filter(f=>f.name.toLowerCase().endsWith(".html"));
+  const dispo = new Map(fichiers.map(f=>[norm(f.name), f.name]));
+  let reperes = 0;
+  document.querySelectorAll("a.card").forEach(a=>{
+    const cle = norm(decodeURIComponent(a.getAttribute("href")));
+    if(normes.has(cle) && dispo.has(cle)){
+      a.setAttribute("href", dispo.get(cle));
+      a.style.outline = "4px solid #2ecc71";
+      reperes++;
+    }
+  });
+  const msg = document.getElementById("msgReparation");
+  if(reperes>0){
+    msg.textContent = "✅ " + reperes + " lien(s) réparé(s) avec les vrais noms de fichiers !";
+  } else {
+    msg.textContent = "⚠️ Aucun lien reconnu. Fichiers vus : " + fichiers.map(f=>f.name).join(", ");
+  }
+});
+</script>
+
+</body>
+</html>
